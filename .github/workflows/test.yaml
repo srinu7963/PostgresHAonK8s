@@ -15,7 +15,7 @@ jobs:
   go-test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-go@v5
         with: { go-version: stable }
       - run: make check
@@ -32,7 +32,7 @@ jobs:
       matrix:
         kubernetes: ['default']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-go@v5
         with: { go-version: stable }
       - run: go mod download
@@ -58,7 +58,7 @@ jobs:
       matrix:
         kubernetes: [v1.31, v1.28]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-go@v5
         with: { go-version: stable }
 
@@ -92,7 +92,7 @@ jobs:
       matrix:
         kubernetes: [v1.31, v1.30, v1.29, v1.28]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-go@v5
         with: { go-version: stable }
 
@@ -175,10 +175,10 @@ jobs:
       - kubernetes-api
       - kubernetes-k3d
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-go@v5
         with: { go-version: stable }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with: { path: download }
 
       # Combine the coverage profiles by taking the mode line from any one file
